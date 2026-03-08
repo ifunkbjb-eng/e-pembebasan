@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard E-Pembebasan - GTK Dikdas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #F1F4F9; /* Abu-abu biru sangat muda yang elegan */
+            color: #334155;
+            margin: 0;
+        }
+
+        /* --- SIDEBAR STYLE (KIRI) --- */
+        .sidebar { 
+            min-width: 260px; 
+            max-width: 260px; 
+            background: #1E293B; /* Deep Slate Blue - Sangat Profesional */
+            color: #F8FAFC; 
+            min-height: 100vh; 
+            position: sticky;
+            top: 0;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-header { 
+            padding: 30px 20px; 
+            background: #0F172A; /* Lebih gelap untuk kontras header */
+            text-align: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo-img {
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+            margin-bottom: 10px;
+        }
+
+        .nav-link { 
+            color: #94A3B8; 
+            padding: 14px 25px; 
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-link i { font-size: 18px; }
+
+        .nav-link:hover { 
+            color: #F8FAFC; 
+            background: rgba(255,255,255,0.05); 
+            border-left: 4px solid #38BDF8; /* Aksen biru muda saat hover */
+        }
+
+        .nav-link.active { 
+            color: #F8FAFC; 
+            background: #334155; 
+            border-left: 4px solid #38BDF8; 
+            font-weight: 600;
+        }
+
+        /* --- CONTENT STYLE (KANAN) --- */
+        .main-content { 
+            padding: 40px; 
+            width: 100%; 
+        }
+
+        .top-header h4 {
+            font-weight: 700;
+            color: #1E293B;
+            letter-spacing: -0.5px;
+        }
+
+        /* Card Stats */
+        .card-stats { 
+            border: none; 
+            border-radius: 16px; 
+            background: #FFFFFF;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
+            padding: 24px;
+            transition: transform 0.2s;
+        }
+
+        .card-stats:hover { transform: translateY(-5px); }
+
+        .stat-label { font-size: 13px; color: #64748B; font-weight: 500; }
+        .stat-value { font-size: 28px; font-weight: 700; color: #1E293B; }
+
+        /* Table Card */
+        .table-container {
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .table-header {
+            padding: 20px 30px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .table thead th {
+            background: #F8FAFC;
+            color: #64748B;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 15px 25px;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 18px 25px;
+            border-bottom: 1px solid #F1F5F9;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        /* Badge Status */
+        .status-badge { 
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            font-size: 12px; 
+            font-weight: 600; 
+        }
+        .bg-pending { background: #FEF3C7; color: #D97706; }
+        .bg-success-light { background: #DCFCE7; color: #16A34A; }
+        .bg-danger-light { background: #FEE2E2; color: #DC2626; }
+
+        /* Action Button */
+        .btn-view {
+            background: #F1F5F9;
+            color: #475569;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            transition: all 0.2s;
+        }
+        .btn-view:hover { background: #E2E8F0; color: #1E293B; }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; } /* Untuk mobile butuh drawer tambahan */
+        }
+    </style>
+</head>
+<body>
+
+<div class="d-flex">
+    <nav class="sidebar shadow">
+        <div class="sidebar-header">
+            <img src="https://lh3.googleusercontent.com/pw/AP1GczPd7LWy1BPR0cUC-c8C6MSnB7R9prOS21RAXYcozrSul1GhhdJlpNITTo8_jY5wjGz-6iu7QZ3umKkUKT-GknLKRJb3nciEgx22N697Hza9mFgk0vNtfoomNeZop0jkpaGOQm2sroXGR872R-GIRDm6=w500-h500-s-no-gm?authuser=0" width="60" class="logo-img" alt="Logo">
+            <h5 class="mt-2 fw-bold text-white mb-0">E-PEMBEBASAN</h5>
+            <small style="font-size: 11px; color: #64748B; letter-spacing: 1px;">GTK DIKDAS BALANGAN</small>
+        </div>
+        <div class="nav flex-column mt-4">
+            <a href="#" class="nav-link active"><i class="bi bi-grid-1x2-fill me-3"></i> Dashboard</a>
+            <a href="#" class="nav-link"><i class="bi bi-file-earmark-text-fill me-3"></i> Usulan Baru</a>
+            <a href="#" class="nav-link"><i class="bi bi-stack me-3"></i> Data Monitoring</a>
+            <a href="#" class="nav-link"><i class="bi bi-file-check-fill me-3"></i> Arsip Selesai</a>
+            <hr class="mx-4" style="border-color: rgba(255,255,255,0.1);">
+            <a href="#" class="nav-link"><i class="bi bi-gear-wide-connected me-3"></i> Pengaturan</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="top-header d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h4>Ringkasan Progres Usulan</h4>
+                <p class="text-muted small mb-0">Selamat Datang kembali, Admin GTK Balangan.</p>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-white text-dark shadow-sm p-2 px-3 border" style="border-radius: 10px;">
+                    <i class="bi bi-calendar3 me-2 text-primary"></i> 08 Maret 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-2">
+            <div class="col-md-3">
+                <div class="card-stats">
+                    <div class="stat-label">Total Pengajuan</div>
+                    <div class="stat-value">32</div>
+                    <div class="progress mt-3" style="height: 6px; border-radius: 10px;">
+                        <div class="progress-bar bg-primary" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-stats">
+                    <div class="stat-label">Sedang Diverifikasi</div>
+                    <div class="stat-value text-warning">12</div>
+                    <div class="progress mt-3" style="height: 6px; border-radius: 10px;">
+                        <div class="progress-bar bg-warning" style="width: 40%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-stats">
+                    <div class="stat-label">Telah Disetujui</div>
+                    <div class="stat-value text-success">15</div>
+                    <div class="progress mt-3" style="height: 6px; border-radius: 10px;">
+                        <div class="progress-bar bg-success" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-stats">
+                    <div class="stat-label">Perlu Perbaikan</div>
+                    <div class="stat-value text-danger">5</div>
+                    <div class="progress mt-3" style="height: 6px; border-radius: 10px;">
+                        <div class="progress-bar bg-danger" style="width: 20%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header d-flex justify-content-between align-items-center">
+                <h6 class="m-0 fw-bold"><i class="bi bi-list-ul me-2 text-primary"></i> 5 Usulan Terakhir</h6>
+                <button class="btn btn-sm btn-primary px-3 shadow-sm" style="border-radius: 8px;">Lihat Semua</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>NAMA PEGAWAI</th>
+                            <th>JENIS USULAN</th>
+                            <th>TGL MASUK</th>
+                            <th>STATUS PROSES</th>
+                            <th class="text-center">DETAIL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">Drs. Ahmad Yani</div>
+                                <div class="text-muted" style="font-size: 12px;">NIP. 19740512XXXXXXXXXX</div>
+                            </td>
+                            <td>Tugas Belajar (S2)</td>
+                            <td>07 Mar 2026</td>
+                            <td><span class="status-badge bg-pending">Verifikasi Berkas</span></td>
+                            <td class="text-center">
+                                <button class="btn-view"><i class="bi bi-arrow-right-short"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">Rina Herawati, S.Pd</div>
+                                <div class="text-muted" style="font-size: 12px;">NIP. 19881020XXXXXXXXXX</div>
+                            </td>
+                            <td>Jabatan Struktural</td>
+                            <td>06 Mar 2026</td>
+                            <td><span class="status-badge bg-success-light">Usulan Selesai</span></td>
+                            <td class="text-center">
+                                <button class="btn-view"><i class="bi bi-arrow-right-short"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
